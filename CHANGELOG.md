@@ -7,6 +7,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ### Added
 - Workflow **Quote and Invoice Follow-up** (`workflows/sales-follow-up/`, Creator Hub #22462): weekday follow-ups for open quotes and unpaid invoices from a Google Sheet via Gmail, stage saved in the sheet, daily summary with call list. New category `sales-follow-up`.
 - Dependabot version updates for GitHub Actions, monthly and grouped.
+- Invoice Processor tests (`tests/`): nine CSV cases run through the workflow's Code nodes with `node --test`, also in CI (`.github/workflows/tests.yml`).
 
 ### Removed
 - Hormozi MCP expert (`mcps/hormozi-mcp/`), its README section and the Pylint workflow that only covered it; CodeQL now scans Actions only.
@@ -20,6 +21,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Value lines in the workflow READMEs no longer make unmeasured claims (e.g. "80 %").
 
 ### Fixed
+- Invoice Processor **Merge Results** reported `invoice_count: 1` for every batch and dropped the first email confirmation (#3). `invoices` is now the array of stored invoice rows (was a single email object), `email_notifications` holds one entry per invoice.
 - Batch Enrichment README listed an Error Trigger and Error Logger that the workflow does not contain; the node table now matches `workflow.json`.
 - Invoice Processor README said it sends email notifications; it prepares them, sending is not part of the workflow.
 - Removed leftover screenshot placeholder comments.
