@@ -208,7 +208,7 @@
         112
       ],
       "parameters": {
-        "jsCode": "// Merge invoice data with email results\nconst invoices = $input.first().json;\nconst emailResults = $input.all().slice(1).map(item => item.json);\n\nreturn {\n  success: true,\n  processed_at: new Date().toISOString(),\n  invoice_count: Array.isArray(invoices) ? invoices.length : 1,\n  invoices: invoices,\n  email_notifications: emailResults,\n  message: 'All invoices processed and customers notified'\n};"
+        "jsCode": "// Merge stored invoices with the prepared email confirmations\n// Invoices: rows saved by Insert row, collected by Aggregate\n// Input: one email item per invoice from Email Output Preview\nconst invoices = $('Aggregate').first().json.data;\nconst emailResults = $input.all().map(item => item.json);\n\nreturn {\n  success: true,\n  processed_at: new Date().toISOString(),\n  invoice_count: invoices.length,\n  invoices: invoices,\n  email_notifications: emailResults,\n  message: 'All invoices processed and customers notified'\n};"
       },
       "typeVersion": 2
     },

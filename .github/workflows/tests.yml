@@ -1,0 +1,21 @@
+name: Workflow tests
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Code nodes from each workflow.json against the cases in tests/cases.json
+      - run: node --test "workflows/**/*.test.mjs"

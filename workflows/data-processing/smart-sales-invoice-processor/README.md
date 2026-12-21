@@ -74,6 +74,17 @@ What would you automate next — real email delivery via Gmail/SMTP, or a dashbo
      --data-binary $'sku,quantity,customer_email,order_date\nPROD-001,2,john@example.com,2025-01-15' \
      https://<your-n8n-url>/webhook/process-sales
    ```
+   The `200` response contains `invoice_count`, `invoices` (array of the rows saved in the Invoices table) and `email_notifications` (one prepared confirmation per invoice).
+
+### Tests
+
+`tests/cases.json` holds CSV inputs with the expected invoices or error. `tests/workflow.test.mjs` runs the Code nodes from `workflow.json` through the success path; the Webhook, Data table, Aggregate and Set nodes are emulated from their parameters. Node 22, no install:
+
+```bash
+node --test "workflows/**/*.test.mjs"
+```
+
+Add a case by adding an entry to `cases.json`. The duplicate branch is not covered: `existingOrders` in **Check for Duplicates** is empty.
 
 ## Nodes used
 

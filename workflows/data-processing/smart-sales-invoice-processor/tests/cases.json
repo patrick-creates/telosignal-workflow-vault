@@ -1,0 +1,76 @@
+{
+  "products": [
+    { "sku": "PROD-001", "name": "Premium Widget", "price": 49.99, "tax_rate": 0.1 },
+    { "sku": "PROD-002", "name": "Basic Widget", "price": 20, "tax_rate": 0.19 }
+  ],
+  "cases": [
+    {
+      "name": "one customer, one line",
+      "csv": "sku,quantity,customer_email,order_date\nPROD-001,2,john@example.com,2025-01-15",
+      "expect": {
+        "invoices": [
+          { "customer_email": "john@example.com", "subtotal": 99.98, "total_tax": 10, "grand_total": 109.98 }
+        ]
+      }
+    },
+    {
+      "name": "two customers (issue #3)",
+      "csv": "sku,quantity,customer_email,order_date\nPROD-001,2,john@example.com,2025-01-15\nPROD-002,1,jane@example.com,2025-01-16",
+      "expect": {
+        "invoices": [
+          { "customer_email": "john@example.com", "subtotal": 99.98, "total_tax": 10, "grand_total": 109.98 },
+          { "customer_email": "jane@example.com", "subtotal": 20, "total_tax": 3.8, "grand_total": 23.8 }
+        ]
+      }
+    },
+    {
+      "name": "three customers",
+      "csv": "sku,quantity,customer_email,order_date\nPROD-002,1,a@example.com,2025-03-01\nPROD-002,2,b@example.com,2025-03-01\nPROD-002,3,c@example.com,2025-03-01",
+      "expect": {
+        "invoices": [
+          { "customer_email": "a@example.com", "subtotal": 20, "total_tax": 3.8, "grand_total": 23.8 },
+          { "customer_email": "b@example.com", "subtotal": 40, "total_tax": 7.6, "grand_total": 47.6 },
+          { "customer_email": "c@example.com", "subtotal": 60, "total_tax": 11.4, "grand_total": 71.4 }
+        ]
+      }
+    },
+    {
+      "name": "one customer, two lines are grouped into one invoice",
+      "csv": "sku,quantity,customer_email,order_date\nPROD-001,1,john@example.com,2025-01-15\nPROD-002,2,john@example.com,2025-01-15",
+      "expect": {
+        "invoices": [
+          { "customer_email": "john@example.com", "subtotal": 89.99, "total_tax": 12.6, "grand_total": 102.59 }
+        ]
+      }
+    },
+    {
+      "name": "semicolon delimiter, mixed-case header, SKU and email",
+      "csv": "SKU;Quantity;Customer_Email;Order_Date\nprod-002;1;Jane@Example.com;2025-02-01",
+      "expect": {
+        "invoices": [
+          { "customer_email": "jane@example.com", "subtotal": 20, "total_tax": 3.8, "grand_total": 23.8 }
+        ]
+      }
+    },
+    {
+      "name": "header only",
+      "csv": "sku,quantity,customer_email,order_date",
+      "expect": { "error": "at least a header and one data row" }
+    },
+    {
+      "name": "missing required column",
+      "csv": "sku,quantity,customer_email\nPROD-001,1,john@example.com",
+      "expect": { "error": "Missing required columns: order_date" }
+    },
+    {
+      "name": "invalid row (quantity 0, bad email, bad date)",
+      "csv": "sku,quantity,customer_email,order_date\nPROD-001,0,not-an-email,15.01.2025",
+      "expect": { "error": "Validation failed" }
+    },
+    {
+      "name": "unknown SKU",
+      "csv": "sku,quantity,customer_email,order_date\nPROD-999,1,john@example.com,2025-01-15",
+      "expect": { "error": "Missing SKUs" }
+    }
+  ]
+}
