@@ -14,6 +14,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Expert-veto review and MCP instructions from `CLAUDE.md`.
 
 ### Changed
+- README template for workflows moved from `CLAUDE.md` to `docs/workflow-readme.md`, wording unchanged.
 - CodeQL workflow: `actions/checkout` v4 -> v7 (Node 24).
 - Workflow READMEs state the n8n version they were tested on (2.x) instead of unchecked minimum versions.
 - README leads with the Guardrails benchmark; marketing paragraphs replaced by a plain description of the four README questions and where workflow ideas come from.
